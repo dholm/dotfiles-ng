@@ -1,0 +1,94 @@
+// Space Cadet "top" and "greek" overlay.
+//
+// This is NOT a layout. It is an addition that is applied on top of an
+// existing layout (for example `us` with variant `intl`) through the XKB
+// option `lispm:space_cadet`, which is registered by the rules file
+// `rules/evdev` that accompanies this file.
+//
+// The base layout keeps levels 1-4 (plain, Shift, AltGr, AltGr+Shift), so
+// right alt (AltGr) works exactly as before. The additions are:
+//
+//   top key    <MENU> (right hyper)
+//              Level 5 and 6: the Space Cadet "top" symbols on the letter
+//              keys, with and without Shift.
+//
+//   greek key  <RCTL> (right ctrl)
+//              Level 7 and 8: the Greek letters (Shift gives the capital)
+//              and the other symbols on the key fronts.
+//
+// Options are always applied to the first group only, so the greek symbols
+// cannot live in a group of their own. The greek key therefore selects
+// level 7 by setting both LevelThree and LevelFive. As a side effect, AltGr
+// together with the top key also selects the greek symbols.
+
+partial alphanumeric_keys modifier_keys
+xkb_symbols "overlay" {
+
+    virtual_modifiers LevelThree, LevelFive;
+
+    // Top key and greek key.
+    key <MENU> {
+        type[Group1] = "ONE_LEVEL",
+        symbols[Group1] = [ ISO_Level5_Shift ]
+    };
+    modifier_map Mod3 { <MENU> };
+
+    key <RCTL> {
+        type[Group1] = "ONE_LEVEL",
+        symbols[Group1] = [ ISO_Level5_Shift ],
+        actions[Group1] = [ SetMods(modifiers = LevelThree + LevelFive) ]
+    };
+
+    // Letters: level 5/6 = top, level 7/8 = greek lower/upper case.
+    key <AD01> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2227, U2227, U03B8, U0398 ] };
+    key <AD02> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2228, U2228, U03C9, U03A9 ] };
+    key <AD03> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2229, U2229, U03B5, U0395 ] };
+    key <AD04> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U222A, U222A, U03C1, U03A1 ] };
+    key <AD05> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2282, U2282, U03C4, U03A4 ] };
+    key <AD06> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2283, U2283, U03C8, U03A8 ] };
+    key <AD07> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2200, U2200, U03C5, U03A5 ] };
+    key <AD08> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U221E, U221E, U03B9, U0399 ] };
+    key <AD09> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2203, U2203, U03BF, U039F ] };
+    key <AD10> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2202, U2202, U03C0, U03A0 ] };
+
+    key <AC01> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U22A5, U22A5, U03B1, U0391 ] };
+    key <AC02> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U22A4, U22A4, U03C3, U03A3 ] };
+    key <AC03> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U22A2, U22A2, U03B4, U0394 ] };
+    key <AC04> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U22A3, U22A3, U03C6, U03A6 ] };
+    key <AC05> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2191, U2191, U03B3, U0393 ] };
+    key <AC06> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2193, U2193, U03B7, U0397 ] };
+    key <AC07> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2190, U2190, U03D1, U03D1 ] };
+    key <AC08> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2192, U2192, U03BA, U039A ] };
+    key <AC09> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2194, U2194, U03BB, U039B ] };
+
+    key <AB01> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U230A, U230A, U03B6, U0396 ] };
+    key <AB02> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2308, U2308, U03BE, U039E ] };
+    key <AB03> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2260, U2260, U03C7, U03A7 ] };
+    key <AB04> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2243, U2243, U03C2, U03C2 ] };
+    key <AB05> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2261, U2261, U03B2, U0392 ] };
+    key <AB06> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2264, U2264, U03BD, U039D ] };
+    key <AB07> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2265, U2265, U03BC, U039C ] };
+
+    // Other keys: level 7/8 = the symbol on the key front.
+    key <AE01> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2020, U2020 ] };
+    key <AE02> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2021, U2021 ] };
+    key <AE03> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2207, U2207 ] };
+    key <AE04> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, cent, cent ] };
+    key <AE05> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, degree, degree ] };
+    key <AE06> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2395, U2395 ] };
+    key <AE07> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, division, division ] };
+    key <AE08> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, multiply, multiply ] };
+    key <AE09> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, paragraph, paragraph ] };
+    key <AE10> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, U25CB, U25CB ] };
+    key <AE11> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2015, U2015 ] };
+    key <AE12> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2248, U2248 ] };
+    key <TLDE> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2310, U2310 ] };
+    key <BKSL> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, U2016, U2016 ] };
+    key <AD11> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, U231E, U231C ] };
+    key <AD12> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, U231F, U231D ] };
+    key <AC10> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, diaeresis, diaeresis ] };
+    key <AC11> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, periodcentered, periodcentered ] };
+    key <AB08> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, guillemetleft, guillemetleft ] };
+    key <AB09> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, guillemetright, guillemetright ] };
+    key <AB10> { type[Group1] = "EIGHT_LEVEL", symbols[Group1] = [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, NoSymbol, U222B, U222B ] };
+};

@@ -1,0 +1,7 @@
+// Extends the system `evdev` rules with the option lispm:space_cadet.
+// Install as ~/.config/xkb/rules/evdev
+
+! include %S/evdev
+
+! option = symbols
+  lispm:space_cadet = +lispm(overlay)
