@@ -159,9 +159,9 @@ zshrc::zinit_bundles() {
 
     if os::is_darwin; then
         # OMZP::osx was renamed upstream (osx.plugin.zsh no longer exists).
-        # macos.plugin.zsh sources its music and spotify helpers from its own
+        # macos.plugin.zsh sources its music, spotify and lpm helpers from its own
         # directory, which zinit does not fetch for a single-file snippet.
-        zshrc::turbo atclone'local f; for f in music spotify; do curl -fsSL -o "${f}" "https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/plugins/macos/${f}"; done' \
+        zshrc::turbo atclone'local f; for f in music spotify lpm; do curl -fsSL -o "${f}" "https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/plugins/macos/${f}"; done' \
             atpull'%atclone'
         zinit snippet OMZP::macos
     fi
